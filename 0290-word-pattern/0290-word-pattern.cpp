@@ -15,14 +15,9 @@ public:
         str.push_back(ptr);
         if(pattern.size() != str.size()) return false;
         for(int i = 0; i < str.size(); i++){
-            if(mp.find(pattern[i])!=mp.end()){
-                if(mp[pattern[i]] != str[i]) return false;
-            }
+            if(mp.find(pattern[i])!=mp.end() && mp[pattern[i]] != str[i]) return false;
             else mp[pattern[i]] = str[i];
-
-            if(mp2.find(str[i])!=mp2.end()){
-                if(mp2[str[i]] != pattern[i]) return false;
-            }
+            if(mp2.find(str[i])!=mp2.end() && mp2[str[i]] != pattern[i]) return false;
             else mp2[str[i]] = pattern[i];
         }
         return true;
