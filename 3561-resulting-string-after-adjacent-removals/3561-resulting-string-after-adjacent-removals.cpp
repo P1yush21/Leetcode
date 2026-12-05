@@ -9,9 +9,7 @@ public:
             else{
                 int diff = abs(st.top()-s[i]);
                 if(diff==1 || diff==25) st.pop(); 
-                else{
-                    st.push(s[i]);
-                }
+                else st.push(s[i]);
             }
         }
         while(st.size()>0){
@@ -19,7 +17,6 @@ public:
             st.pop();
         }
         reverse(ans.begin(),ans.end());
-        cout<<1%25;
         return ans;
     }
 };
