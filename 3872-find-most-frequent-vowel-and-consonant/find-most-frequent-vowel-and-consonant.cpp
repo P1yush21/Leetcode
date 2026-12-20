@@ -6,10 +6,15 @@ public:
         for(int i = 0; i < n; i++){
             v[s[i]-'a']++;
         }
-        int mxC = INT_MIN, mxV = INT_MIN;
-        for(int i = 0; i < v.size(); i++){
-            if(i==0 || i==4 || i==8|| i==14|| i==20) mxV = max(mxV, v[i]);
-            else mxC = max(mxC, v[i]);
+        int mxC = 0, mxV = 0;
+        for(int i = 0; i < n; i++){
+            if(s[i] == 'a' || s[i] == 'e' || s[i] == 'i' ||
+               s[i] == 'o' || s[i] == 'u') {
+                mxV = max(mxV, v[s[i] - 'a']);
+            }
+            else {
+                mxC = max(mxC, v[s[i] - 'a']);
+            }
         }
         return mxC+mxV;
     }
