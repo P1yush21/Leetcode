@@ -22,7 +22,6 @@ public:
                     }
                 }
             }
-            // if(!flag) ans.push_back(false);
             if(flag)ans.push_back(true);
         }
         return ans;
